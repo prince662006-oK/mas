@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro | Gestionnaire de Projets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Task<span>Master</span></h1>
+            <p>Organisez vos projets avec précision</p>
+        </header>
+
+        <section class="add-task">
+            <form id="task-form">
+                <input type="text" id="titre" placeholder="Nom de la tâche..." required>
+                <textarea id="desc" placeholder="Description (optionnel)"></textarea>
+                <div class="form-row">
+                    <input type="date" id="date" required>
+                    <select id="priorite">
+                        <option value="Basse">Basse</option>
+                        <option value="Moyenne">Moyenne</option>
+                        <option value="Haute">Haute 🔥</option>
+                    </select>
+                    <select id="cat_id">
+                        <option value="1">💼 Travail</option>
+                        <option value="2">🏠 Personnel</option>
+                        <option value="3">🎓 Études</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-add">Ajouter la tâche</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <div id="task-list" class="task-grid">
+            </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
